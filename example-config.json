@@ -1,0 +1,57 @@
+{
+  "githubToken": "ghp_example_token_here",
+  "repos": {
+    "octokit/rest.js": {
+      "id": 123456789,
+      "fullName": "octokit/rest.js",
+      "name": "rest.js",
+      "owner": "octokit",
+      "description": "GitHub REST API client for JavaScript",
+      "url": "https://github.com/octokit/rest.js",
+      "language": "TypeScript",
+      "stargazersCount": 640,
+      "starredAt": "2024-01-01T00:00:00.000Z",
+      "topics": ["api", "github", "rest"],
+      "tags": ["cli", "github", "api", "must-have"],
+      "note": "GitHub REST API 的官方 JavaScript 客户端，功能非常强大，推荐使用"
+    },
+    "vercel/next.js": {
+      "id": 234567890,
+      "fullName": "vercel/next.js",
+      "name": "next.js",
+      "owner": "vercel",
+      "description": "The React Framework for the Web",
+      "url": "https://github.com/vercel/next.js",
+      "language": "JavaScript",
+      "stargazersCount": 120000,
+      "starredAt": "2023-12-01T00:00:00.000Z",
+      "topics": ["react", "framework", "ssr"],
+      "tags": ["frontend", "react", "framework"],
+      "note": "最受欢迎的 React SSR 框架，性能优秀"
+    },
+    "facebook/react": {
+      "id": 345678901,
+      "fullName": "facebook/react",
+      "name": "react",
+      "owner": "facebook",
+      "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces",
+      "url": "https://github.com/facebook/react",
+      "language": "JavaScript",
+      "stargazersCount": 220000,
+      "starredAt": "2023-11-01T00:00:00.000Z",
+      "topics": ["react", "library", "ui"],
+      "tags": ["frontend", "react", "core"],
+      "note": "React 核心库，所有 React 项目的基石"
+    }
+  },
+  "tags": {
+    "cli": "#ff6b6b",
+    "github": "#4ecdc4",
+    "api": "#45b7d1",
+    "frontend": "#96ceb4",
+    "react": "#ffeaa7",
+    "framework": "#dfe6e9",
+    "core": "#6c5ce7"
+  },
+  "lastUpdated": "2024-01-17T18:00:00.000Z"
+}

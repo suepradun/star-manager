@@ -1,0 +1,41 @@
+{
+  "name": "star-manager",
+  "version": "1.0.1",
+  "description": "本地应用，用于管理 GitHub 标星的项目，类似 Remu",
+  "main": "dist/index.js",
+  "bin": {
+    "star": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').cpSync('src/web', 'dist/web', {recursive: true})\"",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "watch": "tsc --watch"
+  },
+  "keywords": [
+    "github",
+    "stars",
+    "cli",
+    "remu"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@octokit/rest": "^20.1.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "inquirer": "^9.2.23",
+    "ora": "^8.0.1"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.11.30",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.3"
+  },
+  "type": "module"
+}

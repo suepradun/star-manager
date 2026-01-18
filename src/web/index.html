@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Manager - GitHub 标星项目管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⭐ Star Manager</h1>
+            <p>GitHub 标星项目管理工具</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="repos">📋 仓库列表</button>
+            <button class="tab" data-tab="search">🔍 搜索</button>
+            <button class="tab" data-tab="stats">📊 统计</button>
+            <button class="tab" data-tab="config">⚙️ 配置</button>
+        </nav>
+
+        <main>
+            <!-- 仓库列表 -->
+            <div id="repos-tab" class="tab-content active">
+                <div class="toolbar">
+                    <div class="filters">
+                        <select id="filter-language">
+                            <option value="">所有语言</option>
+                        </select>
+                        <select id="sort-by">
+                            <option value="date-desc" selected>按加入时间（最新）</option>
+                            <option value="date-asc">按加入时间（最旧）</option>
+                            <option value="name">按名称</option>
+                            <option value="stars">按 Stars</option>
+                        </select>
+                    </div>
+                    <div class="actions">
+                        <button id="refresh-btn" class="btn btn-secondary">🔄 刷新</button>
+                        <button id="fetch-btn" class="btn btn-primary">📥 获取仓库</button>
+                        <button id="export-btn" class="btn btn-success">📤 导出</button>
+                    </div>
+                </div>
+
+                <!-- 置顶标签过滤器 -->
+                <div id="tag-filter-bar" class="tag-filter-bar">
+                    <div class="tag-filter-label">标签过滤：</div>
+                    <div id="tag-filter-buttons" class="tag-filter-buttons">
+                        <button class="tag-filter-btn active" data-tag="">全部</button>
+                    </div>
+                    <button id="manage-tags-btn" class="btn btn-small" style="margin-left: 10px;" title="管理标签">⚙️</button>
+                </div>
+
+                <div id="repos-container" class="table-container">
+                    <table class="repos-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="name">仓库名称 <span class="sort-icon"></span></th>
+                                <th>描述</th>
+                                <th>语言</th>
+                                <th class="sortable" data-sort="stars">Stars <span class="sort-icon"></span></th>
+                                <th class="sortable" data-sort="date">加入时间 <span class="sort-icon"></span></th>
+                                <th>标签</th>
+                                <th>备注</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="repos-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div id="pagination" class="pagination"></div>
+            </div>
+
+            <!-- 搜索 -->
+            <div id="search-tab" class="tab-content">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索仓库（名称、描述、标签、备注）...">
+                    <button id="search-btn" class="btn btn-primary">🔍 搜索</button>
+                </div>
+                <div id="search-results" class="table-container">
+                    <table class="repos-table">
+                        <thead>
+                            <tr>
+                                <th>仓库名称</th>
+                                <th>描述</th>
+                                <th>语言</th>
+                                <th>Stars</th>
+                                <th>加入时间</th>
+                                <th>标签</th>
+                                <th>备注</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 统计 -->
+            <div id="stats-tab" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">仓库总数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-tags">0</div>
+                        <div class="stat-label">标签数量</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-languages">0</div>
+                        <div class="stat-label">编程语言</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-stars">0</div>
+                        <div class="stat-label">总 Stars</div>
+                    </div>
+                </div>
+
+                <div class="stat-section">
+                    <h3>🏷️ 标签</h3>
+                    <div id="tags-list" class="tags-list"></div>
+                </div>
+
+                <div class="stat-section">
+                    <h3>📝 编程语言</h3>
+                    <div id="languages-list" class="languages-list"></div>
+                </div>
+
+                <div class="stat-section">
+                    <h3>📅 最后更新</h3>
+                    <div id="last-updated" class="stat-value">-</div>
+                </div>
+            </div>
+
+            <!-- 配置 -->
+            <div id="config-tab" class="tab-content">
+                <div class="config-form">
+                    <div class="form-group">
+                        <label for="github-token">GitHub Token</label>
+                        <input type="password" id="github-token" placeholder="输入 GitHub Personal Access Token">
+                        <button id="save-config-btn" class="btn btn-primary">💾 保存配置</button>
+                    </div>
+                    <div class="form-hint">
+                        <p>💡 如何获取 Token：</p>
+                        <ol>
+                            <li>访问 <a href="https://github.com/settings/tokens" target="_blank">GitHub Settings > Tokens</a></li>
+                            <li>点击 "Generate new token (classic)"</li>
+                            <li>选择 <code>public_repo</code> 权限</li>
+                            <li>复制生成的 token</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 标签管理弹窗 -->
+    <div id="tag-manager-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>标签管理</h2>
+                <button class="close-btn" onclick="closeModal('tag-manager-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="tag-manager-list" class="tag-manager-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 仓库详情弹窗 -->
+    <div id="repo-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">仓库详情</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="repo-info">
+                    <div class="info-group">
+                        <label>名称：</label>
+                        <span id="modal-fullName"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>URL：</label>
+                        <a id="modal-url" href="#" target="_blank"></a>
+                    </div>
+                    <div class="info-group">
+                        <label>描述：</label>
+                        <p id="modal-description"></p>
+                    </div>
+                    <div class="info-group">
+                        <label>语言：</label>
+                        <span id="modal-language"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>Stars：</label>
+                        <span id="modal-stars"></span>
+                    </div>
+                    <div class="info-group">
+                        <label>标星时间：</label>
+                        <span id="modal-starredAt"></span>
+                    </div>
+                </div>
+                <div class="tags-section">
+                    <label>标签：</label>
+                    <input type="text" id="modal-tags-input" placeholder="输入标签，逗号分隔" onkeyup="updateModalTagsPreview()">
+                    <button id="save-tags-btn" class="btn btn-small">保存</button>
+
+                    <!-- 标签选择区域 -->
+                    <div class="tag-selection-area">
+                        <label class="tag-selection-label">点击选择已有标签：</label>
+                        <div id="available-tags" class="available-tags"></div>
+                    </div>
+
+                    <!-- 当前标签显示 -->
+                    <div class="current-tags-area">
+                        <label class="current-tags-label">当前标签：</label>
+                        <div id="modal-tags" class="tags-display"></div>
+                    </div>
+                </div>
+                <div class="note-section">
+                    <label>备注：</label>
+                    <textarea id="modal-note" rows="4" placeholder="添加备注..."></textarea>
+                    <button id="save-note-btn" class="btn btn-small">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
